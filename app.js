@@ -2,6 +2,7 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import healthRoutes from "./routes/healthRoutes.js";
+import countryRoutes from "./routes/countryRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 // ES modules don't have __dirname, so we rebuild it.
@@ -28,6 +29,7 @@ app.get("/", (req, res) => {
   res.render("home", { title: "Travel Tracker" });
 });
 app.use("/health", healthRoutes);
+app.use("/api/countries", countryRoutes);
 
 // These two MUST be last: 404 first, then the error handler.
 app.use(notFound);
