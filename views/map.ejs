@@ -1,0 +1,33 @@
+<%- include('partials/head', { title: 'Map', active: 'map', extraCss: '/css/map.css' }) %>
+    <main class="page">
+      <div class="page-header">
+        <h1>World map</h1>
+        <p class="muted">Hover a country to see its name. Scroll to zoom and drag to move around.</p>
+      </div>
+
+      <section class="panel map-panel" style="margin-top: 0">
+        <div class="map-toolbar">
+          <ul class="legend" aria-label="Map legend">
+            <li><span class="legend-dot dot-visited"></span>Visited <strong id="count-visited">0</strong></li>
+            <li><span class="legend-dot dot-planning"></span>Planning <strong id="count-planning">0</strong></li>
+            <li><span class="legend-dot dot-bucket"></span>Bucket list <strong id="count-bucket_list">0</strong></li>
+            <li><span class="legend-dot dot-none"></span>Not yet</li>
+          </ul>
+
+          <div class="zoom-controls" role="group" aria-label="Zoom controls">
+            <button type="button" id="zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" class="zoom-btn" aria-label="Zoom out">&minus;</button>
+            <button type="button" id="zoom-reset" class="zoom-btn zoom-reset" aria-label="Reset view">Reset</button>
+          </div>
+        </div>
+
+        <div class="map-wrap" id="map-wrap">
+          <%- include('partials/world-map') %>
+          <div id="map-tooltip" class="map-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <%# Data for map.js. The controller already made this JSON safe for a script tag. %>
+      <script id="map-data" type="application/json"><%- mapData %></script>
+    </main>
+<%- include('partials/foot', { extraScript: '/js/map.js' }) %>

@@ -1,0 +1,38 @@
+<%# Opens html, head and body, then renders the navbar. Pass title and active
+    through include(). theme and mapColor come from res.locals (loadCurrentUser).
+    Values use the escaping output tag so they are HTML-escaped. %>
+<!DOCTYPE html>
+<html lang="en" data-theme="<%= locals.theme || 'midnight' %>" style="--map-color: <%= locals.mapColor || '#51d6c2' %>">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Travel Tracker</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <% if (locals.extraCss) { %><link rel="stylesheet" href="<%= extraCss %>" /><% } %>
+  </head>
+  <body>
+    <% const activePage = locals.active || ''; %>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="brand" href="/">Travel<span>Tracker</span></a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+
+        <nav class="nav-links" aria-label="Main">
+          <% if (currentUser) { %>
+            <a class="nav-link <%= activePage === 'dashboard' ? 'is-active' : '' %>" href="/dashboard">Dashboard</a>
+            <a class="nav-link <%= activePage === 'map' ? 'is-active' : '' %>" href="/map">Map</a>
+            <a class="nav-link <%= activePage === 'settings' ? 'is-active' : '' %>" href="/settings">Settings</a>
+            <span class="nav-user"><%= currentUser.username %></span>
+            <form method="POST" action="/logout">
+              <button class="nav-link" type="submit">Log out</button>
+            </form>
+          <% } else { %>
+            <a class="nav-link <%= activePage === 'login' ? 'is-active' : '' %>" href="/login">Log in</a>
+            <a class="nav-link <%= activePage === 'register' ? 'is-active' : '' %>" href="/register">Create account</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>

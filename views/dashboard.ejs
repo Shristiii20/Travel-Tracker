@@ -1,21 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= title %> | Travel Tracker</title>
-    <link rel="stylesheet" href="/css/main.css" />
-    <link rel="stylesheet" href="/css/auth.css" />
-  </head>
-  <body>
-    <main class="center-card auth-card">
-      <h1>Hello, <%= currentUser.full_name || currentUser.username %>!</h1>
-      <p class="muted">You are logged in as <strong><%= currentUser.username %></strong>.</p>
-      <p class="muted">Your map and statistics will appear here in the next modules.</p>
+<%- include('partials/head', { title: 'Dashboard', active: 'dashboard' }) %>
+    <main class="page">
+      <div class="page-header">
+        <h1>Hello, <%= currentUser.full_name || currentUser.username %>!</h1>
+        <p class="muted">Here is your travel summary.</p>
+      </div>
 
-      <form method="POST" action="/logout">
-        <button class="btn" type="submit">Log out</button>
-      </form>
+      <section class="stat-grid" aria-label="Travel statistics">
+        <div class="stat-card">
+          <div class="stat-label">Countries visited</div>
+          <div class="stat-value"><%= stats.visited %></div>
+          <div class="stat-sub">of <%= stats.total_countries %> on the map</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Bucket list</div>
+          <div class="stat-value"><%= stats.bucket_list %></div>
+          <div class="stat-sub">places you dream of</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Planning</div>
+          <div class="stat-value"><%= stats.planning %></div>
+          <div class="stat-sub">trips in the works</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Continents visited</div>
+          <div class="stat-value"><%= stats.continents_visited %> / <%= stats.total_continents %></div>
+          <div class="stat-sub">out of seven</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">World explored</div>
+          <div class="stat-value"><%= stats.percent_of_world %>%</div>
+          <div class="progress" role="progressbar" aria-valuenow="<%= stats.percent_of_world %>" aria-valuemin="0" aria-valuemax="100">
+            <span style="width: <%= Math.min(stats.percent_of_world, 100) %>%"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Your map</h2>
+        <div class="empty-state">
+          <p class="muted">
+            Explore the world map and see your countries light up.
+          </p>
+          <a class="btn" href="/map">Open map</a>
+          <a class="btn btn-secondary" href="/settings">Customize theme</a>
+        </div>
+      </section>
     </main>
-  </body>
-</html>
+<%- include('partials/foot') %>

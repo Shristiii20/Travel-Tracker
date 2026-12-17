@@ -1,0 +1,47 @@
+<%- include('partials/head', { title: 'Settings', active: 'settings' }) %>
+    <main class="page">
+      <div class="page-header">
+        <h1>Settings</h1>
+        <p class="muted">Choose how Travel Tracker looks for you.</p>
+      </div>
+
+      <section class="panel" style="margin-top: 0">
+        <h2>Appearance</h2>
+
+        <% if (saved) { %><p class="notice-success" role="status">Settings saved.</p><% } %>
+
+        <form class="settings-form" method="POST" action="/settings/appearance" novalidate>
+          <fieldset style="border: 0; padding: 0; margin: 0">
+            <legend style="font-weight: 600; padding: 0">Theme</legend>
+            <div class="theme-grid">
+              <% themes.forEach((t) => { %>
+                <label class="theme-option">
+                  <input type="radio" name="theme" value="<%= t.id %>" <%= t.id === currentUser.theme ? 'checked' : '' %> />
+                  <span class="theme-card">
+                    <span class="swatch swatch-<%= t.id %>"><i></i><i></i><i></i></span>
+                    <%= t.label %>
+                    <small><%= t.description %></small>
+                  </span>
+                </label>
+              <% }) %>
+            </div>
+            <% if (errors.theme) { %><p class="field-error"><%= errors.theme %></p><% } %>
+          </fieldset>
+
+          <label for="mapColor" style="margin-top: 1.25rem">Map color (for visited countries)</label>
+          <div class="color-row">
+            <input id="mapColorPicker" type="color" value="<%= currentUser.map_color %>" aria-label="Pick a map color" />
+            <input id="mapColor" name="mapColor" type="text" maxlength="7" size="9"
+                   value="<%= currentUser.map_color %>" autocomplete="off" />
+            <% presets.forEach((c) => { %>
+              <button type="button" class="preset-btn" data-color="<%= c %>"
+                      style="background: <%= c %>" aria-label="Use <%= c %>"></button>
+            <% }) %>
+          </div>
+          <% if (errors.mapColor) { %><p class="field-error"><%= errors.mapColor %></p><% } %>
+
+          <button class="btn" type="submit">Save settings</button>
+        </form>
+      </section>
+    </main>
+<%- include('partials/foot', { extraScript: '/js/settings.js' }) %>

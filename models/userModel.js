@@ -50,9 +50,16 @@ export async function findForLogin(identifier) {
 }
 
 // Used on every request to load the logged-in user from the session's id.
+// Joins user_settings so the theme and map color come back in the same query.
 export async function findById(id) {
   const { rows } = await query(
-    `SELECT ${SAFE_COLUMNS} FROM users WHERE id = $1`,
+    `SELECT u.id, u.username, u.email, u.full_name, u.home_country_code,
+            u.bio, u.avatar_url, u.created_at,
+            COALESCE(s.theme, 'midnight')      AS theme,
+            COALESCE(s.map_color, '#51d6c2')   AS map_color
+       FROM users u
+       LEFT JOIN user_settings s ON s.user_id = u.id
+      WHERE u.id = $1`,
     [id]
   );
   return rows[0] ?? null;

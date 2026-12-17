@@ -2,6 +2,8 @@
 //   errors: { fieldName: "message" }  (empty object means valid)
 //   values: the cleaned input, safe to use or to re-display in the form
 
+import { THEME_IDS } from "./themes.js";
+
 const USERNAME_RE = /^[A-Za-z0-9_]{3,30}$/;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -49,5 +51,24 @@ export function validateLogin(body) {
   const errors = {};
   if (!values.identifier) errors.identifier = "Enter your username or email.";
   if (!values.password) errors.password = "Enter your password.";
+  return { errors, values };
+}
+
+export function validateAppearance(body) {
+  const values = {
+    theme: str(body.theme).trim(),
+    mapColor: str(body.mapColor).trim(),
+  };
+  const errors = {};
+
+  if (!THEME_IDS.includes(values.theme)) {
+    errors.theme = "Please choose one of the available themes.";
+  }
+  // Same rule as the database CHECK constraint: a 6-digit hex color.
+  if (!/^#[0-9A-Fa-f]{6}$/.test(values.mapColor)) {
+    errors.mapColor = "Map color must be a hex color like #51d6c2.";
+  }
+  values.mapColor = values.mapColor.toLowerCase();
+
   return { errors, values };
 }

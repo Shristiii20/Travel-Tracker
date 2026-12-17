@@ -1,0 +1,184 @@
+/* =====================================================================
+   app.css: layout for logged-in pages (navbar, dashboard, settings)
+   ===================================================================== */
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card-background);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text-color);
+  text-decoration: none;
+}
+.brand span { color: var(--primary-color); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.nav-link {
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  color: var(--muted-color);
+  text-decoration: none;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.nav-link:hover { color: var(--text-color); }
+.nav-link.is-active { color: var(--primary-color); background: var(--background); }
+
+.nav-user { color: var(--muted-color); font-size: 0.9rem; margin: 0 0.5rem; }
+.nav-links form { display: inline; margin: 0; }
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Phones: collapse the links behind a menu button */
+@media (max-width: 640px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    padding: 0.5rem 1rem 1rem;
+    background: var(--card-background);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-user { margin: 0.25rem 0.85rem; }
+  .nav-links form .nav-link { width: 100%; text-align: left; }
+}
+
+/* ---------- Page container ---------- */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.75rem 1rem 3rem;
+}
+.page-header { margin-bottom: 1.5rem; }
+.page-header p { margin: 0; }
+
+/* ---------- Stat cards ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+.stat-label { color: var(--muted-color); font-size: 0.85rem; font-weight: 600; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--primary-color); line-height: 1.2; }
+.stat-sub { color: var(--muted-color); font-size: 0.8rem; }
+
+.progress {
+  height: 8px;
+  margin-top: 0.6rem;
+  background: var(--background);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress > span { display: block; height: 100%; background: var(--map-color, var(--primary-color)); }
+
+/* ---------- Panels ---------- */
+.panel {
+  margin-top: 1.5rem;
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.4rem;
+}
+.panel h2 { font-size: 1.15rem; }
+
+.empty-state { text-align: center; padding: 1.5rem 0.5rem; }
+
+/* ---------- Settings ---------- */
+.settings-form { margin: 0; gap: 0.5rem; }
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Visually hide the radio but keep it keyboard accessible */
+.theme-option input { position: absolute; opacity: 0; pointer-events: none; }
+.theme-option { position: relative; margin: 0; }
+
+.theme-card {
+  display: block;
+  padding: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.theme-card small { display: block; font-weight: 400; color: var(--muted-color); }
+.theme-option input:checked + .theme-card { border-color: var(--primary-color); }
+.theme-option input:focus-visible + .theme-card { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+
+/* Small preview swatch (3 dots showing a theme's background / card / accent) */
+.swatch { display: flex; gap: 4px; margin-bottom: 0.5rem; padding: 6px; border-radius: 8px; }
+.swatch i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.swatch-midnight { background: #0d1726; } .swatch-midnight i:nth-child(1) { background: #1b2b40; } .swatch-midnight i:nth-child(2) { background: #51d6c2; } .swatch-midnight i:nth-child(3) { background: #f0f6ff; }
+.swatch-explorer { background: #f4efe1; } .swatch-explorer i:nth-child(1) { background: #fffaf0; } .swatch-explorer i:nth-child(2) { background: #2f6f4e; } .swatch-explorer i:nth-child(3) { background: #2a2a22; }
+.swatch-ocean { background: #06283d; } .swatch-ocean i:nth-child(1) { background: #0b3d5c; } .swatch-ocean i:nth-child(2) { background: #4cc9f0; } .swatch-ocean i:nth-child(3) { background: #e8f7ff; }
+.swatch-sakura { background: #fff1f5; } .swatch-sakura i:nth-child(1) { background: #ffffff; } .swatch-sakura i:nth-child(2) { background: #d6336c; } .swatch-sakura i:nth-child(3) { background: #3a2030; }
+.swatch-sunset { background: #2a1226; } .swatch-sunset i:nth-child(1) { background: #3d1d36; } .swatch-sunset i:nth-child(2) { background: #ff9f43; } .swatch-sunset i:nth-child(3) { background: #fff1e6; }
+.swatch-vintage { background: #efe6d2; } .swatch-vintage i:nth-child(1) { background: #f8f1e0; } .swatch-vintage i:nth-child(2) { background: #8b5a2b; } .swatch-vintage i:nth-child(3) { background: #3b2f22; }
+
+.color-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem; }
+input[type="color"] { width: 3rem; height: 2.4rem; padding: 0; border: 1px solid var(--border-color); border-radius: 8px; background: none; cursor: pointer; }
+.preset-btn { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--border-color); cursor: pointer; padding: 0; }
+
+.notice-success {
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 10px;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.settings-form .btn { align-self: flex-start; }

@@ -1,13 +1,78 @@
-/* Design tokens as CSS custom properties.
-   The theme module will override these per theme with [data-theme="..."]. */
-:root {
+/* =====================================================================
+   main.css: design tokens (themes) + base styles
+   Every color in the app comes from the CSS variables below. A theme is
+   just a different set of values, selected by <html data-theme="...">.
+   ===================================================================== */
+
+/* Default theme (also used if data-theme is missing): Midnight */
+:root,
+:root[data-theme="midnight"] {
   --background: #0d1726;
   --card-background: #1b2b40;
   --primary-color: #51d6c2;
+  --on-primary: #08121f;      /* text on top of the primary color */
   --text-color: #f0f6ff;
   --muted-color: #9fb3c8;
+  --border-color: #2f4660;
+  --danger-color: #ff8a8a;
 }
 
+:root[data-theme="explorer"] {
+  --background: #f4efe1;
+  --card-background: #fffaf0;
+  --primary-color: #2f6f4e;
+  --on-primary: #ffffff;
+  --text-color: #2a2a22;
+  --muted-color: #666350;
+  --border-color: #ddd3b8;
+  --danger-color: #b3261e;
+}
+
+:root[data-theme="ocean"] {
+  --background: #06283d;
+  --card-background: #0b3d5c;
+  --primary-color: #4cc9f0;
+  --on-primary: #03202f;
+  --text-color: #e8f7ff;
+  --muted-color: #9cc4d8;
+  --border-color: #1b5a80;
+  --danger-color: #ff9b9b;
+}
+
+:root[data-theme="sakura"] {
+  --background: #fff1f5;
+  --card-background: #ffffff;
+  --primary-color: #d6336c;
+  --on-primary: #ffffff;
+  --text-color: #3a2030;
+  --muted-color: #7d5a6c;
+  --border-color: #f3c9d8;
+  --danger-color: #b3261e;
+}
+
+:root[data-theme="sunset"] {
+  --background: #2a1226;
+  --card-background: #3d1d36;
+  --primary-color: #ff9f43;
+  --on-primary: #2a1226;
+  --text-color: #fff1e6;
+  --muted-color: #d9b4b8;
+  --border-color: #5a2c4e;
+  --danger-color: #ff9b9b;
+}
+
+:root[data-theme="vintage"] {
+  --background: #efe6d2;
+  --card-background: #f8f1e0;
+  --primary-color: #8b5a2b;
+  --on-primary: #ffffff;
+  --text-color: #3b2f22;
+  --muted-color: #75654f;
+  --border-color: #d8c9a8;
+  --danger-color: #b3261e;
+}
+
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -20,41 +85,41 @@ body {
   background: var(--background);
   color: var(--text-color);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-}
-
-.center-card {
-  background: var(--card-background);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
-  max-width: 480px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-h1 {
-  margin: 0 0 0.75rem;
-}
-
-.muted {
-  color: var(--muted-color);
   line-height: 1.5;
-  margin: 0 0 1.5rem;
 }
 
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
+a { color: var(--primary-color); }
+.muted { color: var(--muted-color); }
+
+/* Centered card used by login, register, errors and the home page */
+.center-card {
+  max-width: 560px;
+  margin: 12vh auto 2rem;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+}
+
+/* Buttons */
 .btn {
   display: inline-block;
+  padding: 0.7rem 1.3rem;
   background: var(--primary-color);
-  color: var(--background);
-  text-decoration: none;
-  font-weight: 600;
-  padding: 0.7rem 1.4rem;
+  color: var(--on-primary);
+  border: 1px solid var(--primary-color);
   border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 }
+.btn:hover { filter: brightness(1.08); }
+.btn-secondary { background: transparent; color: var(--primary-color); }
 
-.btn:hover {
-  filter: brightness(1.1);
+/* Visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
 }

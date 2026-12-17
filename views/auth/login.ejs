@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= title %> | Travel Tracker</title>
-    <link rel="stylesheet" href="/css/main.css" />
-    <link rel="stylesheet" href="/css/auth.css" />
-  </head>
-  <body>
+<%- include('../partials/head', { title: 'Log in', active: 'login' }) %>
     <main class="center-card auth-card">
       <h1>Welcome back</h1>
       <p class="muted">Log in to see your map.</p>
@@ -29,5 +20,4 @@
 
       <p class="muted">New here? <a href="/register">Create an account</a></p>
     </main>
-  </body>
-</html>
+<%- include('../partials/foot') %>

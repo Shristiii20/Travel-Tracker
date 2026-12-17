@@ -1,0 +1,119 @@
+/* =====================================================================
+   map.css: world map, legend, tooltip and zoom controls
+   Colors follow the active theme; visited countries use the user's
+   chosen map color (--map-color, set on <html> by the server).
+   ===================================================================== */
+
+.map-panel {
+  --map-base: color-mix(in srgb, var(--muted-color) 30%, var(--card-background));
+  --status-planning: #8b5cf6;
+  --status-bucket: #f59e0b;
+  padding: 1rem;
+}
+
+/* ---------- Toolbar ---------- */
+.map-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.legend {
+  display: flex;
+  gap: 0.4rem 1.1rem;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--muted-color);
+}
+.legend strong { color: var(--text-color); margin-left: 0.2rem; }
+
+.legend-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  vertical-align: -1px;
+  border: 1px solid var(--border-color);
+}
+.dot-visited { background: var(--map-color); }
+.dot-planning { background: var(--status-planning); }
+.dot-bucket { background: var(--status-bucket); }
+.dot-none { background: var(--map-base); }
+
+.zoom-controls { display: flex; gap: 0.4rem; }
+.zoom-btn {
+  min-width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 0.7rem;
+  background: var(--background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.zoom-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+.zoom-reset { font-size: 0.85rem; }
+
+/* ---------- Map ---------- */
+.map-wrap {
+  position: relative;
+  background: var(--background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  cursor: grab;
+  touch-action: none;       /* lets us handle drag-to-pan on touch screens */
+  user-select: none;
+}
+.world-map.is-dragging { cursor: grabbing; }
+
+.country {
+  fill: var(--map-base);
+  stroke: var(--background);
+  stroke-width: 0.4;
+  transition: fill 0.15s ease;
+}
+.country:hover { fill: color-mix(in srgb, var(--primary-color) 55%, var(--map-base)); }
+
+.country.is-visited { fill: var(--map-color); }
+.country.is-planning { fill: var(--status-planning); }
+.country.is-bucket_list { fill: var(--status-bucket); }
+
+/* Statused countries get a slightly brighter hover instead of the neutral one */
+.country.is-visited:hover,
+.country.is-planning:hover,
+.country.is-bucket_list:hover { filter: brightness(1.15); }
+
+/* ---------- Tooltip ---------- */
+.map-tooltip {
+  position: absolute;
+  z-index: 5;
+  max-width: 14rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--card-background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  font-size: 0.85rem;
+  pointer-events: none;     /* so the tooltip never blocks hovering the map */
+  white-space: nowrap;
+}
+.map-tooltip small { display: block; color: var(--muted-color); }
+.map-tooltip[hidden] { display: none; }

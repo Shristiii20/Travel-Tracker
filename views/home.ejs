@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= title %></title>
-    <link rel="stylesheet" href="/css/main.css" />
-    <link rel="stylesheet" href="/css/auth.css" />
-  </head>
-  <body>
+<%- include('partials/head', { title: 'Welcome', active: 'home' }) %>
     <main class="center-card">
       <h1>Travel Tracker</h1>
       <p class="muted">Track the places you have been and plan where to go next.</p>
@@ -21,5 +12,4 @@
         <% } %>
       </div>
     </main>
-  </body>
-</html>
+<%- include('partials/foot') %>

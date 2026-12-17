@@ -6,6 +6,9 @@ import { sessionMiddleware } from "./config/session.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import countryRoutes from "./routes/countryRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import settingsRoutes from "./routes/settingsRoutes.js";
+import { showDashboard } from "./controllers/dashboardController.js";
+import { showMap } from "./controllers/mapController.js";
 import { loadCurrentUser, requireAuth } from "./middleware/authMiddleware.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -40,9 +43,9 @@ app.use(loadCurrentUser);
 app.get("/", (req, res) => {
   res.render("home", { title: "Travel Tracker" });
 });
-app.get("/dashboard", requireAuth, (req, res) => {
-  res.render("dashboard", { title: "Dashboard" });
-});
+app.get("/dashboard", requireAuth, showDashboard);
+app.get("/map", requireAuth, showMap);
+app.use("/settings", settingsRoutes);
 app.use("/health", healthRoutes);
 app.use("/api/countries", countryRoutes);
 app.use("/", authRoutes);

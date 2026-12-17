@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= title %> | Travel Tracker</title>
-    <link rel="stylesheet" href="/css/main.css" />
-    <link rel="stylesheet" href="/css/auth.css" />
-  </head>
-  <body>
+<%- include('../partials/head', { title: 'Create account', active: 'register' }) %>
     <main class="center-card auth-card">
       <h1>Create your account</h1>
       <p class="muted">Start tracking the countries you have visited.</p>
@@ -43,5 +34,4 @@
 
       <p class="muted">Already have an account? <a href="/login">Log in</a></p>
     </main>
-  </body>
-</html>
+<%- include('../partials/foot') %>
