@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= title %></title>
     <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
   </head>
   <body>
     <main class="center-card">
       <h1>Travel Tracker</h1>
-      <p class="muted">
-        The foundation is running. Next up: database design and authentication.
-      </p>
-      <a class="btn" href="/health">Check server health</a>
+      <p class="muted">Track the places you have been and plan where to go next.</p>
+
+      <div class="button-row">
+        <% if (currentUser) { %>
+          <a class="btn" href="/dashboard">Go to dashboard</a>
+        <% } else { %>
+          <a class="btn" href="/register">Create account</a>
+          <a class="btn btn-secondary" href="/login">Log in</a>
+        <% } %>
+      </div>
     </main>
   </body>
 </html>

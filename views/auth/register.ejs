@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Travel Tracker</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <main class="center-card auth-card">
+      <h1>Create your account</h1>
+      <p class="muted">Start tracking the countries you have visited.</p>
+
+      <!-- <%= %> HTML-escapes values, which prevents XSS. Never use <%- %> for user input. -->
+      <form method="POST" action="/register" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username"
+               value="<%= values.username || '' %>" required />
+        <% if (errors.username) { %><p class="field-error"><%= errors.username %></p><% } %>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email"
+               value="<%= values.email || '' %>" required />
+        <% if (errors.email) { %><p class="field-error"><%= errors.email %></p><% } %>
+
+        <label for="fullName">Full name <span class="muted">(optional)</span></label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name"
+               value="<%= values.fullName || '' %>" />
+        <% if (errors.fullName) { %><p class="field-error"><%= errors.fullName %></p><% } %>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required />
+        <p class="hint">At least 8 characters, with a letter and a number.</p>
+        <% if (errors.password) { %><p class="field-error"><%= errors.password %></p><% } %>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required />
+        <% if (errors.confirmPassword) { %><p class="field-error"><%= errors.confirmPassword %></p><% } %>
+
+        <button class="btn" type="submit">Create account</button>
+      </form>
+
+      <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Travel Tracker</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <main class="center-card auth-card">
+      <h1>Hello, <%= currentUser.full_name || currentUser.username %>!</h1>
+      <p class="muted">You are logged in as <strong><%= currentUser.username %></strong>.</p>
+      <p class="muted">Your map and statistics will appear here in the next modules.</p>
+
+      <form method="POST" action="/logout">
+        <button class="btn" type="submit">Log out</button>
+      </form>
+    </main>
+  </body>
+</html>

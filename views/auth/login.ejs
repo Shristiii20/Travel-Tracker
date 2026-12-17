@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Travel Tracker</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <main class="center-card auth-card">
+      <h1>Welcome back</h1>
+      <p class="muted">Log in to see your map.</p>
+
+      <% if (errors.form) { %><p class="field-error form-error"><%= errors.form %></p><% } %>
+
+      <form method="POST" action="/login" novalidate>
+        <label for="identifier">Username or email</label>
+        <input id="identifier" name="identifier" type="text" autocomplete="username"
+               value="<%= values.identifier || '' %>" required />
+        <% if (errors.identifier) { %><p class="field-error"><%= errors.identifier %></p><% } %>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <% if (errors.password) { %><p class="field-error"><%= errors.password %></p><% } %>
+
+        <button class="btn" type="submit">Log in</button>
+      </form>
+
+      <p class="muted">New here? <a href="/register">Create an account</a></p>
+    </main>
+  </body>
+</html>

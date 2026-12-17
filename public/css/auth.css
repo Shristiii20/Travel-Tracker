@@ -1,0 +1,81 @@
+/* Styles for the login, register and dashboard cards.
+   Uses the CSS variables defined in main.css. */
+
+.auth-card {
+  width: min(100%, 420px);
+  text-align: left;
+}
+
+.auth-card h1,
+.auth-card > p {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 1.25rem 0;
+}
+
+label {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input {
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #34506d;
+  background: var(--background);
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+form .btn {
+  margin-top: 1.1rem;
+  border: 0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted-color);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #ff8a8a;
+}
+
+.form-error {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #ff8a8a;
+  border-radius: 8px;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+a {
+  color: var(--primary-color);
+}

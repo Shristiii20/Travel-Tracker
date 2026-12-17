@@ -1,14 +1,22 @@
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { env } from "./config/environment.js";
+import { sessionMiddleware } from "./config/session.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import countryRoutes from "./routes/countryRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import { loadCurrentUser, requireAuth } from "./middleware/authMiddleware.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 // ES modules don't have __dirname, so we rebuild it.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
+
+// Behind a hosting proxy (Render, etc.) the app sees HTTP; this makes
+// Express trust the proxy's "X-Forwarded-Proto: https" so secure cookies work.
+if (env.isProduction) app.set("trust proxy", 1);
 
 // Template engine
 app.set("view engine", "ejs");
@@ -21,15 +29,23 @@ app.disable("x-powered-by");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Serve files from /public (CSS, client JS, images).
+// Static files come BEFORE sessions so CSS/JS requests don't hit the database.
 app.use(express.static(path.join(__dirname, "public")));
+
+// Sessions, then load the logged-in user (available as req.user / currentUser).
+app.use(sessionMiddleware);
+app.use(loadCurrentUser);
 
 // Routes
 app.get("/", (req, res) => {
   res.render("home", { title: "Travel Tracker" });
 });
+app.get("/dashboard", requireAuth, (req, res) => {
+  res.render("dashboard", { title: "Dashboard" });
+});
 app.use("/health", healthRoutes);
 app.use("/api/countries", countryRoutes);
+app.use("/", authRoutes);
 
 // These two MUST be last: 404 first, then the error handler.
 app.use(notFound);
