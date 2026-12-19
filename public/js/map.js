@@ -2,6 +2,7 @@
 // map.js: colors the map, shows tooltips, and handles zoom / pan.
 // Data comes from <script id="map-data"> written by the server:
 //   { names: { IN: "India", ... }, statuses: { IN: "visited", ... } }
+// Exposes window.TravelMap for other scripts (search.js).
 // =====================================================================
 
 const svg = document.getElementById("world-map");
@@ -121,6 +122,42 @@ document.getElementById("zoom-reset").addEventListener("click", () => {
   view = { x: FULL.x, y: FULL.y, w: FULL.width, h: FULL.height };
   applyView();
 });
+
+// Zoom in on one country and flash it so the eye can find it.
+// Used by the search box (search.js) through window.TravelMap.
+let highlightTimer = null;
+function focusCountry(code) {
+  const el = svg.querySelector(`.country[data-code="${CSS.escape(code)}"]`);
+  if (!el) return false;
+
+  // getBBox() = the country's bounding box in SVG coordinates.
+  const box = el.getBBox();
+  const aspect = FULL.width / FULL.height;
+
+  // Show the country at about 1/4 of the view, but never zoom in or out
+  // beyond the allowed limits.
+  const wanted = Math.max(box.width * 4, box.height * 4 * aspect);
+  const w = Math.min(FULL.width, Math.max(FULL.width / MAX_ZOOM, wanted));
+  const h = w / aspect;
+
+  view = { x: box.x + box.width / 2 - w / 2, y: box.y + box.height / 2 - h / 2, w, h };
+  applyView();
+
+  // Bring the shape to the front (SVG draws later elements on top) and pulse it.
+  svg.appendChild(el);
+  svg.querySelectorAll(".is-highlighted").forEach((n) => n.classList.remove("is-highlighted"));
+  el.classList.add("is-highlighted");
+  clearTimeout(highlightTimer);
+  highlightTimer = setTimeout(() => el.classList.remove("is-highlighted"), 2500);
+  return true;
+}
+
+// Small public API for other scripts on this page.
+window.TravelMap = {
+  focusCountry,
+  getName: (code) => data.names[code] || code,
+  getStatus: (code) => data.statuses[code] || null,
+};
 
 // Mouse wheel zoom.
 svg.addEventListener(

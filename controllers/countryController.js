@@ -19,6 +19,31 @@ export async function listCountries(req, res) {
   res.json({ success: true, data: { count: countries.length, countries } });
 }
 
+// GET /api/countries/search?q=ind&limit=8
+export async function searchCountries(req, res) {
+  // Query-string values can be arrays or objects (?q=a&q=b), so make sure
+  // we really have a string before using it.
+  const raw = typeof req.query.q === "string" ? req.query.q : "";
+  const q = raw.trim();
+
+  if (q.length > 50) {
+    throw new HttpError(400, "Search text must be 50 characters or fewer.");
+  }
+
+  // Limit must be a whole number from 1 to 20 (default 8).
+  let limit = 8;
+  if (req.query.limit !== undefined) {
+    limit = Number(req.query.limit);
+    if (!Number.isInteger(limit) || limit < 1 || limit > 20) {
+      throw new HttpError(400, "limit must be a whole number from 1 to 20.");
+    }
+  }
+
+  // Empty search is not an error: just nothing to show yet.
+  const results = q ? await Country.search(q, limit) : [];
+  res.json({ success: true, data: { query: q, count: results.length, results } });
+}
+
 // GET /api/countries/:code
 export async function getCountry(req, res) {
   const code = req.params.code.toUpperCase();

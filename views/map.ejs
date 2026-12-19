@@ -1,18 +1,22 @@
 <%- include('partials/head', { title: 'Map', active: 'map', extraCss: '/css/map.css' }) %>
+    <link rel="stylesheet" href="/css/search.css" />
     <main class="page">
       <div class="page-header">
         <h1>World map</h1>
-        <p class="muted">Hover a country to see its name. Scroll to zoom and drag to move around.</p>
+        <p class="muted">Search for a country, hover to see its name, scroll to zoom and drag to move around.</p>
       </div>
 
       <section class="panel map-panel" style="margin-top: 0">
         <div class="map-toolbar">
-          <ul class="legend" aria-label="Map legend">
-            <li><span class="legend-dot dot-visited"></span>Visited <strong id="count-visited">0</strong></li>
-            <li><span class="legend-dot dot-planning"></span>Planning <strong id="count-planning">0</strong></li>
-            <li><span class="legend-dot dot-bucket"></span>Bucket list <strong id="count-bucket_list">0</strong></li>
-            <li><span class="legend-dot dot-none"></span>Not yet</li>
-          </ul>
+          <div class="search-box">
+            <label for="country-search" class="sr-only">Search countries</label>
+            <input id="country-search" type="text" placeholder="Search a country (try &quot;uk&quot; or &quot;ind&quot;)"
+                   autocomplete="off" spellcheck="false" maxlength="50"
+                   role="combobox" aria-expanded="false" aria-controls="search-results"
+                   aria-autocomplete="list" />
+            <ul id="search-results" class="search-results" role="listbox" aria-label="Matching countries" hidden></ul>
+            <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+          </div>
 
           <div class="zoom-controls" role="group" aria-label="Zoom controls">
             <button type="button" id="zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
@@ -20,6 +24,13 @@
             <button type="button" id="zoom-reset" class="zoom-btn zoom-reset" aria-label="Reset view">Reset</button>
           </div>
         </div>
+
+        <ul class="legend" aria-label="Map legend" style="margin-bottom: 0.75rem">
+          <li><span class="legend-dot dot-visited"></span>Visited <strong id="count-visited">0</strong></li>
+          <li><span class="legend-dot dot-planning"></span>Planning <strong id="count-planning">0</strong></li>
+          <li><span class="legend-dot dot-bucket"></span>Bucket list <strong id="count-bucket_list">0</strong></li>
+          <li><span class="legend-dot dot-none"></span>Not yet</li>
+        </ul>
 
         <div class="map-wrap" id="map-wrap">
           <%- include('partials/world-map') %>
@@ -30,4 +41,8 @@
       <%# Data for map.js. The controller already made this JSON safe for a script tag. %>
       <script id="map-data" type="application/json"><%- mapData %></script>
     </main>
-<%- include('partials/foot', { extraScript: '/js/map.js' }) %>
+    <%# type="module" gives each script its own scope (no clashing variable names)
+        and runs them in order, after the page has been parsed. %>
+    <script type="module" src="/js/map.js"></script>
+    <script type="module" src="/js/search.js"></script>
+<%- include('partials/foot') %>
