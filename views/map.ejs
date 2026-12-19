@@ -1,5 +1,6 @@
 <%- include('partials/head', { title: 'Map', active: 'map', extraCss: '/css/map.css' }) %>
     <link rel="stylesheet" href="/css/search.css" />
+    <link rel="stylesheet" href="/css/destinations.css" />
     <main class="page">
       <div class="page-header">
         <h1>World map</h1>
@@ -36,6 +37,27 @@
           <%- include('partials/world-map') %>
           <div id="map-tooltip" class="map-tooltip" hidden></div>
         </div>
+
+        <p id="panel-hint" class="muted panel-hint">Click a country on the map, or search for one, to add it to your list.</p>
+
+        <div id="country-panel" class="country-panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 id="panel-name"></h2>
+              <p id="panel-current" class="muted"></p>
+            </div>
+            <button type="button" id="panel-close" class="panel-close" aria-label="Close">&times;</button>
+          </div>
+
+          <div class="status-buttons" role="group" aria-label="Set status for this country">
+            <button type="button" class="status-btn" data-status="visited" aria-pressed="false">Visited</button>
+            <button type="button" class="status-btn" data-status="planning" aria-pressed="false">Planning</button>
+            <button type="button" class="status-btn" data-status="bucket_list" aria-pressed="false">Bucket list</button>
+          </div>
+
+          <button type="button" id="panel-remove" class="remove-btn" hidden>Remove from my list</button>
+          <p id="panel-message" class="panel-message" role="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <%# Data for map.js. The controller already made this JSON safe for a script tag. %>
@@ -45,4 +67,5 @@
         and runs them in order, after the page has been parsed. %>
     <script type="module" src="/js/map.js"></script>
     <script type="module" src="/js/search.js"></script>
+    <script type="module" src="/js/destinations.js"></script>
 <%- include('partials/foot') %>

@@ -35,6 +35,16 @@ export function requireAuth(req, res, next) {
   next();
 }
 
+// Guard for JSON API routes: answer 401 instead of redirecting to a login page.
+export function requireAuthApi(req, res, next) {
+  if (!req.user) {
+    return res
+      .status(401)
+      .json({ success: false, error: { message: "Please log in to continue." } });
+  }
+  next();
+}
+
 // Guard for login/register pages: logged-in users don't need them.
 export function redirectIfAuthenticated(req, res, next) {
   if (req.user) return res.redirect("/dashboard");

@@ -2,7 +2,8 @@
 // map.js: colors the map, shows tooltips, and handles zoom / pan.
 // Data comes from <script id="map-data"> written by the server:
 //   { names: { IN: "India", ... }, statuses: { IN: "visited", ... } }
-// Exposes window.TravelMap for other scripts (search.js).
+// Exposes window.TravelMap for other scripts (search.js, destinations.js).
+// Clicking a country (not dragging) fires a "country:select" event on document.
 // =====================================================================
 
 const svg = document.getElementById("world-map");
@@ -23,21 +24,29 @@ const STATUS_LABELS = {
 };
 
 // ---------- 1. Color the countries ----------
-const counts = { visited: 0, planning: 0, bucket_list: 0 };
+const COUNTRY_CLASSES = Object.keys(STATUS_LABELS).map((s) => `is-${s}`);
 
-svg.querySelectorAll(".country").forEach((el) => {
-  const status = data.statuses[el.dataset.code];
-  if (status && STATUS_LABELS[status]) {
-    el.classList.add(`is-${status}`);
-    counts[status] += 1;
-  }
-});
+// Apply (or clear) the status color of one country on the map.
+function paint(el, status) {
+  el.classList.remove(...COUNTRY_CLASSES);
+  if (status && STATUS_LABELS[status]) el.classList.add(`is-${status}`);
+}
 
-// Legend counts (only countries that actually exist on the map).
-Object.entries(counts).forEach(([status, n]) => {
-  const el = document.getElementById(`count-${status}`);
-  if (el) el.textContent = n;
-});
+// Recount the legend numbers (only countries that exist on the map).
+function refreshCounts() {
+  const counts = { visited: 0, planning: 0, bucket_list: 0 };
+  svg.querySelectorAll(".country").forEach((el) => {
+    const status = data.statuses[el.dataset.code];
+    if (counts[status] !== undefined) counts[status] += 1;
+  });
+  Object.entries(counts).forEach(([status, n]) => {
+    const el = document.getElementById(`count-${status}`);
+    if (el) el.textContent = n;
+  });
+}
+
+svg.querySelectorAll(".country").forEach((el) => paint(el, data.statuses[el.dataset.code]));
+refreshCounts();
 
 let drag = null; // current drag state (declared early: the tooltip code reads it)
 
@@ -152,9 +161,38 @@ function focusCountry(code) {
   return true;
 }
 
+// ---------- 4. Selecting and changing countries ----------
+const countryEl = (code) => svg.querySelector(`.country[data-code="${CSS.escape(code)}"]`);
+
+// Mark one country as selected and tell the rest of the page about it.
+function select(code) {
+  const el = countryEl(code);
+  if (!el) return;
+  svg.querySelectorAll(".is-selected").forEach((n) => n.classList.remove("is-selected"));
+  el.classList.add("is-selected");
+  svg.appendChild(el); // draw on top so its outline is not hidden by neighbors
+  document.dispatchEvent(new CustomEvent("country:select", { detail: { code } }));
+}
+
+function clearSelected() {
+  svg.querySelectorAll(".is-selected").forEach((n) => n.classList.remove("is-selected"));
+}
+
+// Update the stored status (null = removed) and repaint that country.
+function setStatus(code, status) {
+  if (status) data.statuses[code] = status;
+  else delete data.statuses[code];
+  const el = countryEl(code);
+  if (el) paint(el, status);
+  refreshCounts();
+}
+
 // Small public API for other scripts on this page.
 window.TravelMap = {
   focusCountry,
+  select,
+  clearSelected,
+  setStatus,
   getName: (code) => data.names[code] || code,
   getStatus: (code) => data.statuses[code] || null,
 };
@@ -172,14 +210,22 @@ svg.addEventListener(
 
 // Drag to pan.
 svg.addEventListener("pointerdown", (event) => {
-  drag = { startX: event.clientX, startY: event.clientY, view: { ...view }, moved: false };
-  svg.setPointerCapture(event.pointerId);
+  drag = {
+    startX: event.clientX,
+    startY: event.clientY,
+    pointerId: event.pointerId,
+    view: { ...view },
+    moved: false,
+  };
+  // Note: we do NOT capture the pointer yet. Capturing at pointerdown would
+  // make every click land on the <svg> instead of the country that was clicked.
 });
 svg.addEventListener("pointermove", (event) => {
   if (!drag) return;
   const dx = event.clientX - drag.startX;
   const dy = event.clientY - drag.startY;
   if (Math.abs(dx) + Math.abs(dy) > 4) {
+    if (!drag.moved) svg.setPointerCapture(drag.pointerId); // capture only once it is a real drag
     drag.moved = true;
     svg.classList.add("is-dragging");
     hideTooltip();
@@ -196,5 +242,12 @@ const endDrag = () => {
   // drag from a real click (used by the click-to-add module).
   setTimeout(() => { drag = null; }, 0);
 };
+// A click that is not the end of a drag selects the country under the cursor.
+svg.addEventListener("click", (event) => {
+  if (drag?.moved) return;
+  const country = event.target.closest(".country");
+  if (country) select(country.dataset.code);
+});
+
 svg.addEventListener("pointerup", endDrag);
 svg.addEventListener("pointercancel", endDrag);

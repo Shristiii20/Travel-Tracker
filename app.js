@@ -5,6 +5,7 @@ import { env } from "./config/environment.js";
 import { sessionMiddleware } from "./config/session.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import countryRoutes from "./routes/countryRoutes.js";
+import destinationRoutes from "./routes/destinationRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import { showDashboard } from "./controllers/dashboardController.js";
@@ -48,6 +49,7 @@ app.get("/map", requireAuth, showMap);
 app.use("/settings", settingsRoutes);
 app.use("/health", healthRoutes);
 app.use("/api/countries", countryRoutes);
+app.use("/api/destinations", destinationRoutes);
 app.use("/", authRoutes);
 
 // These two MUST be last: 404 first, then the error handler.

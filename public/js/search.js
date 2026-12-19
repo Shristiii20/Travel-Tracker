@@ -111,6 +111,7 @@ function choose(country) {
   input.value = country.name;
   closeList();
   window.TravelMap.focusCountry(country.code);
+  window.TravelMap.select(country.code); // opens the "add to my list" panel
 }
 
 // ---------- Fetching ----------
