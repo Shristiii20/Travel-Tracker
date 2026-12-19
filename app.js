@@ -10,6 +10,7 @@ import authRoutes from "./routes/authRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import { showDashboard } from "./controllers/dashboardController.js";
 import { showMap } from "./controllers/mapController.js";
+import { showCountries } from "./controllers/countriesPageController.js";
 import { loadCurrentUser, requireAuth } from "./middleware/authMiddleware.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -46,6 +47,7 @@ app.get("/", (req, res) => {
 });
 app.get("/dashboard", requireAuth, showDashboard);
 app.get("/map", requireAuth, showMap);
+app.get("/countries", requireAuth, showCountries);
 app.use("/settings", settingsRoutes);
 app.use("/health", healthRoutes);
 app.use("/api/countries", countryRoutes);

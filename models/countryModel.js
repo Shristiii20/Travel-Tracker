@@ -40,7 +40,7 @@ export async function findByCode(code) {
  * patterns (% _ and the escape character \). Without this, a user typing
  * "%" would match every country.
  */
-const escapeLike = (text) => text.replace(/[\\%_]/g, "\\$&");
+export const escapeLike = (text) => text.replace(/[\\%_]/g, "\\$&");
 
 /**
  * Autocomplete search over country names AND aliases (e.g. "uk" finds

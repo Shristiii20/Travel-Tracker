@@ -1,0 +1,109 @@
+<%- include('partials/head', { title: 'My Countries', active: 'countries', extraCss: '/css/list.css' }) %>
+    <main class="page">
+      <div class="page-header">
+        <h1>My Countries</h1>
+        <p class="muted">Everything on your list in one place. Change a status or remove a country right here.</p>
+      </div>
+
+      <%# Status tabs: plain links, so they work without JavaScript. %>
+      <nav class="tabs" aria-label="Filter by status">
+        <% tabs.forEach((tab) => { %>
+          <a class="tab <%= tab.active ? 'is-active' : '' %>" href="<%= tab.href %>" <%- tab.active ? 'aria-current="page"' : '' %>>
+            <%= tab.label %> <span class="tab-count" data-count-for="<%= tab.key || 'all' %>"><%= tab.count %></span>
+          </a>
+        <% }) %>
+      </nav>
+
+      <section class="panel" style="margin-top: 1rem">
+        <form class="filter-bar" method="GET" action="/countries">
+          <% if (filters.status) { %><input type="hidden" name="status" value="<%= filters.status %>" /><% } %>
+
+          <div class="filter-field">
+            <label for="q">Name</label>
+            <input id="q" name="q" type="text" maxlength="50" value="<%= filters.q %>" placeholder="e.g. ind" />
+          </div>
+
+          <div class="filter-field">
+            <label for="continent">Continent</label>
+            <select id="continent" name="continent">
+              <option value="">All continents</option>
+              <% continents.forEach((c) => { %>
+                <option value="<%= c %>" <%= filters.continent === c ? 'selected' : '' %>><%= c %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="name" <%= filters.sort === 'name' ? 'selected' : '' %>>Name (A-Z)</option>
+              <option value="recent" <%= filters.sort === 'recent' ? 'selected' : '' %>>Recently changed</option>
+              <option value="continent" <%= filters.sort === 'continent' ? 'selected' : '' %>>Continent</option>
+              <option value="status" <%= filters.sort === 'status' ? 'selected' : '' %>>Status</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn" type="submit">Apply</button>
+            <% if (hasFilters) { %><a class="clear-link" href="<%= clearHref %>">Clear filters</a><% } %>
+          </div>
+        </form>
+
+        <p class="result-count muted" role="status" aria-live="polite">
+          Showing <strong id="shown-count"><%= rows.length %></strong>
+          of <span id="total-count"><%= counts.all %></span> countries
+        </p>
+
+        <% if (counts.all === 0) { %>
+          <div class="empty-state">
+            <p class="muted">Your list is empty. Add your first country from the map.</p>
+            <a class="btn" href="/map">Open map</a>
+          </div>
+        <% } %>
+
+        <div id="no-matches" class="empty-state" <%- (counts.all > 0 && rows.length === 0) ? '' : 'hidden' %>>
+          <p class="muted">No countries match these filters.</p>
+          <% if (hasFilters) { %><a class="btn btn-secondary" href="<%= clearHref %>">Clear filters</a><% } %>
+        </div>
+
+        <% if (counts.all > 0) { %>
+          <div class="table-wrap">
+            <table class="country-table" <%- rows.length === 0 ? 'hidden' : '' %> id="country-table" data-filter-status="<%= filters.status %>">
+              <thead>
+                <tr>
+                  <th scope="col">Country</th>
+                  <th scope="col">Continent</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Added</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% rows.forEach((r) => { %>
+                  <tr data-code="<%= r.code %>" data-name="<%= r.name %>" data-status="<%= r.status %>">
+                    <td data-label="Country"><strong><%= r.name %></strong></td>
+                    <td data-label="Continent"><%= r.continent %></td>
+                    <td data-label="Status">
+                      <label class="sr-only" for="status-<%= r.code %>">Status for <%= r.name %></label>
+                      <select id="status-<%= r.code %>" class="status-select is-<%= r.status %>">
+                        <% statuses.forEach((s) => { %>
+                          <option value="<%= s.key %>" <%= r.status === s.key ? 'selected' : '' %>><%= s.label %></option>
+                        <% }) %>
+                      </select>
+                    </td>
+                    <td data-label="Added"><%= new Date(r.created_at).toISOString().slice(0, 10) %></td>
+                    <td class="row-actions">
+                      <button type="button" class="row-remove" aria-label="Remove <%= r.name %> from my list">Remove</button>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+
+        <p id="list-message" class="list-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script type="module" src="/js/countries.js"></script>
+<%- include('partials/foot') %>
