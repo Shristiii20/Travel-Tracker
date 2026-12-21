@@ -8,6 +8,7 @@ import countryRoutes from "./routes/countryRoutes.js";
 import destinationRoutes from "./routes/destinationRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
+import tripRoutes from "./routes/tripRoutes.js";
 import { showDashboard } from "./controllers/dashboardController.js";
 import { showMap } from "./controllers/mapController.js";
 import { showCountries } from "./controllers/countriesPageController.js";
@@ -48,6 +49,7 @@ app.get("/", (req, res) => {
 app.get("/dashboard", requireAuth, showDashboard);
 app.get("/map", requireAuth, showMap);
 app.get("/countries", requireAuth, showCountries);
+app.use("/trips", tripRoutes);
 app.use("/settings", settingsRoutes);
 app.use("/health", healthRoutes);
 app.use("/api/countries", countryRoutes);

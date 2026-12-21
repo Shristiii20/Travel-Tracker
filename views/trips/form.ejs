@@ -1,0 +1,58 @@
+<%- include('../partials/head', { title: title, active: 'trips', extraCss: '/css/trips.css' }) %>
+    <main class="page page-narrow">
+      <p><a href="<%= trip ? '/trips/' + trip.id : '/trips' %>">&larr; Back</a></p>
+
+      <section class="panel">
+        <h1><%= trip ? 'Edit trip' : 'New trip' %></h1>
+
+        <form class="trip-form" method="POST" action="<%= trip ? '/trips/' + trip.id : '/trips' %>" novalidate>
+          <label for="countryCode">Country</label>
+          <select id="countryCode" name="countryCode" required>
+            <option value="">Choose a country…</option>
+            <% countries.forEach((c) => { %>
+              <option value="<%= c.code %>" <%= values.countryCode === c.code ? 'selected' : '' %>><%= c.name %></option>
+            <% }) %>
+          </select>
+          <% if (errors.countryCode) { %><p class="field-error"><%= errors.countryCode %></p><% } %>
+
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" maxlength="100" value="<%= values.title || '' %>"
+                 placeholder="e.g. Cherry blossom week" required />
+          <% if (errors.title) { %><p class="field-error"><%= errors.title %></p><% } %>
+
+          <div class="date-row">
+            <div>
+              <label for="startDate">Start date</label>
+              <input id="startDate" name="startDate" type="date" value="<%= values.startDate || '' %>" required />
+              <% if (errors.startDate) { %><p class="field-error"><%= errors.startDate %></p><% } %>
+            </div>
+            <div>
+              <label for="endDate">End date <span class="muted">(optional)</span></label>
+              <input id="endDate" name="endDate" type="date" value="<%= values.endDate || '' %>" />
+              <% if (errors.endDate) { %><p class="field-error"><%= errors.endDate %></p><% } %>
+            </div>
+          </div>
+          <p class="hint">A trip that has already happened marks the country as Visited. A future trip marks it as Planning.</p>
+
+          <label for="rating">Rating <span class="muted">(optional)</span></label>
+          <select id="rating" name="rating">
+            <option value="">No rating</option>
+            <% [5, 4, 3, 2, 1].forEach((n) => { %>
+              <option value="<%= n %>" <%= String(values.rating) === String(n) ? 'selected' : '' %>><%= '★'.repeat(n) %> (<%= n %>)</option>
+            <% }) %>
+          </select>
+          <% if (errors.rating) { %><p class="field-error"><%= errors.rating %></p><% } %>
+
+          <label for="notes">Notes <span class="muted">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="8" maxlength="5000"
+                    placeholder="What did you do, eat, see?"><%= values.notes || '' %></textarea>
+          <% if (errors.notes) { %><p class="field-error"><%= errors.notes %></p><% } %>
+
+          <div class="trip-actions">
+            <button class="btn" type="submit"><%= trip ? 'Save changes' : 'Save trip' %></button>
+            <a class="btn btn-secondary" href="<%= trip ? '/trips/' + trip.id : '/trips' %>">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </main>
+<%- include('../partials/foot') %>

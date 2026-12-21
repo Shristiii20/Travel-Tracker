@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: trip.title, active: 'trips', extraCss: '/css/trips.css' }) %>
+    <main class="page page-narrow">
+      <p><a href="/trips">&larr; All trips</a></p>
+
+      <article class="panel">
+        <div class="trip-top">
+          <h1><%= trip.title %></h1>
+          <% if (trip.rating) { %>
+            <span class="stars" role="img" aria-label="<%= trip.rating %> out of 5"><%= '★'.repeat(trip.rating) %><span class="stars-off"><%= '★'.repeat(5 - trip.rating) %></span></span>
+          <% } %>
+        </div>
+        <p class="trip-meta"><%= trip.country_name %> &middot; <%= trip.continent %> &middot; <%= formatDateRange(trip.start_date, trip.end_date) %></p>
+
+        <%# The CSS rule white-space: pre-wrap keeps the line breaks of the notes. The escaping output tag makes any HTML in them harmless. %>
+        <% if (trip.notes) { %>
+          <div class="trip-notes"><%= trip.notes %></div>
+        <% } else { %>
+          <p class="muted">No notes for this trip.</p>
+        <% } %>
+
+        <div class="trip-actions">
+          <a class="btn" href="/trips/<%= trip.id %>/edit">Edit</a>
+          <form method="POST" action="/trips/<%= trip.id %>/delete" data-confirm="Delete this trip? This cannot be undone.">
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </article>
+    </main>
+    <script src="/js/trips.js"></script>
+<%- include('../partials/foot') %>

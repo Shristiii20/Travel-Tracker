@@ -1,0 +1,37 @@
+<%- include('../partials/head', { title: 'Trips', active: 'trips', extraCss: '/css/trips.css' }) %>
+    <main class="page">
+      <div class="page-header page-header-row">
+        <div>
+          <h1>Trips</h1>
+          <p class="muted">Your travel journal, newest first.</p>
+        </div>
+        <a class="btn" href="/trips/new">New trip</a>
+      </div>
+
+      <% if (trips.length === 0) { %>
+        <section class="panel empty-state">
+          <p class="muted">No trips yet. Record your first one, and its country is added to your map automatically.</p>
+          <a class="btn" href="/trips/new">Add your first trip</a>
+        </section>
+      <% } else { %>
+        <ul class="trip-list">
+          <% trips.forEach((t) => { %>
+            <li class="trip-card">
+              <a class="trip-link" href="/trips/<%= t.id %>">
+                <div class="trip-top">
+                  <h2><%= t.title %></h2>
+                  <% if (t.rating) { %>
+                    <span class="stars" role="img" aria-label="<%= t.rating %> out of 5"><%= '★'.repeat(t.rating) %><span class="stars-off"><%= '★'.repeat(5 - t.rating) %></span></span>
+                  <% } %>
+                </div>
+                <p class="trip-meta"><%= t.country_name %> &middot; <%= t.continent %> &middot; <%= formatDateRange(t.start_date, t.end_date) %></p>
+                <% if (t.notes_preview) { %>
+                  <p class="trip-preview"><%= t.notes_preview %><%= t.notes_preview.length >= 160 ? '…' : '' %></p>
+                <% } %>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </main>
+<%- include('../partials/foot') %>

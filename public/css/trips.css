@@ -1,0 +1,55 @@
+/* Trips (journal): list, detail and form. */
+
+.page-narrow { max-width: 720px; }
+.page-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- List ---------- */
+.trip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.trip-card {
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+}
+.trip-card:hover { border-color: var(--primary-color); }
+.trip-link { display: block; padding: 1rem 1.2rem; color: inherit; text-decoration: none; }
+
+.trip-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.trip-top h1, .trip-top h2 { margin: 0; font-size: 1.2rem; }
+.trip-top h1 { font-size: 1.6rem; }
+.trip-meta { margin: 0.3rem 0 0; color: var(--muted-color); font-size: 0.9rem; }
+.trip-preview { margin: 0.6rem 0 0; color: var(--text-color); font-size: 0.95rem; }
+
+.stars { color: #f59e0b; letter-spacing: 1px; white-space: nowrap; }
+.stars-off { color: var(--border-color); }
+
+/* ---------- Detail ---------- */
+.trip-notes {
+  margin-top: 1.2rem;
+  white-space: pre-wrap;        /* keep the line breaks the user typed */
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.trip-actions { display: flex; gap: 0.75rem; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; }
+.trip-actions form { margin: 0; display: inline; }
+.trip-actions .btn { margin: 0; font-size: 1rem; }
+.btn-danger { background: transparent; color: var(--danger-color); border-color: var(--danger-color); }
+
+/* ---------- Form ---------- */
+.trip-form { margin: 1rem 0 0; }
+.trip-form select,
+.trip-form input[type="text"],
+.trip-form input[type="date"],
+.trip-form textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: var(--background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.trip-form textarea { resize: vertical; min-height: 8rem; }
+.date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.date-row > div { display: flex; flex-direction: column; gap: 0.35rem; }
+@media (max-width: 520px) { .date-row { grid-template-columns: 1fr; } }
