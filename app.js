@@ -12,6 +12,7 @@ import tripRoutes from "./routes/tripRoutes.js";
 import { showDashboard } from "./controllers/dashboardController.js";
 import { showMap } from "./controllers/mapController.js";
 import { showCountries } from "./controllers/countriesPageController.js";
+import { showStats } from "./controllers/statsController.js";
 import { loadCurrentUser, requireAuth } from "./middleware/authMiddleware.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -38,6 +39,10 @@ app.use(express.json());
 // Static files come BEFORE sessions so CSS/JS requests don't hit the database.
 app.use(express.static(path.join(__dirname, "public")));
 
+// Serve Chart.js from node_modules (no CDN needed, which also keeps a strict
+// Content-Security-Policy possible later).
+app.use("/vendor/chart.js", express.static(path.join(__dirname, "node_modules/chart.js/dist")));
+
 // Sessions, then load the logged-in user (available as req.user / currentUser).
 app.use(sessionMiddleware);
 app.use(loadCurrentUser);
@@ -49,6 +54,7 @@ app.get("/", (req, res) => {
 app.get("/dashboard", requireAuth, showDashboard);
 app.get("/map", requireAuth, showMap);
 app.get("/countries", requireAuth, showCountries);
+app.get("/stats", requireAuth, showStats);
 app.use("/trips", tripRoutes);
 app.use("/settings", settingsRoutes);
 app.use("/health", healthRoutes);

@@ -1,12 +1,6 @@
 import * as Country from "../models/countryModel.js";
 import * as Destination from "../models/destinationModel.js";
-
-/**
- * Turn data into JSON that is safe to place inside a <script> tag.
- * Replacing "<" prevents a value like "</script><script>..." from ever
- * closing the tag early (an XSS vector).
- */
-const toSafeJson = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
+import { toSafeJson } from "../utils/safeJson.js";
 
 // GET /map
 export async function showMap(req, res) {

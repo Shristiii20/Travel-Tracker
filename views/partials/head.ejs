@@ -26,6 +26,7 @@
             <a class="nav-link <%= activePage === 'map' ? 'is-active' : '' %>" href="/map">Map</a>
             <a class="nav-link <%= activePage === 'trips' ? 'is-active' : '' %>" href="/trips">Trips</a>
             <a class="nav-link <%= activePage === 'countries' ? 'is-active' : '' %>" href="/countries">My Countries</a>
+            <a class="nav-link <%= activePage === 'stats' ? 'is-active' : '' %>" href="/stats">Stats</a>
             <a class="nav-link <%= activePage === 'settings' ? 'is-active' : '' %>" href="/settings">Settings</a>
             <span class="nav-user"><%= currentUser.username %></span>
             <form method="POST" action="/logout">

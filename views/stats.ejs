@@ -1,0 +1,90 @@
+<%- include('partials/head', { title: 'Stats', active: 'stats', extraCss: '/css/stats.css' }) %>
+    <main class="page">
+      <div class="page-header">
+        <h1>Stats</h1>
+        <p class="muted">Your travels in numbers.</p>
+      </div>
+
+      <section class="stat-grid" aria-label="Summary">
+        <div class="stat-card">
+          <div class="stat-label">Countries visited</div>
+          <div class="stat-value"><%= summary.visited %></div>
+          <div class="stat-sub"><%= summary.percent_of_world %>% of the world</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Continents</div>
+          <div class="stat-value"><%= summary.continents_visited %> / <%= summary.total_continents %></div>
+          <div class="stat-sub">visited</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Trips logged</div>
+          <div class="stat-value"><%= tripSummary.trips %></div>
+          <div class="stat-sub">in <%= tripSummary.countries %> countries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Days travelled</div>
+          <div class="stat-value"><%= tripSummary.days %></div>
+          <div class="stat-sub">on trips so far</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average rating</div>
+          <div class="stat-value"><%= tripSummary.avg_rating === null ? '-' : tripSummary.avg_rating %></div>
+          <div class="stat-sub">out of 5</div>
+        </div>
+      </section>
+
+      <section class="panel chart-panel">
+        <h2>Countries by continent</h2>
+        <% if (hasCountries) { %>
+          <div class="chart-box chart-tall">
+            <canvas id="chart-continents" role="img"
+                    aria-label="Stacked bar chart of visited, planning and bucket list countries for each continent"></canvas>
+          </div>
+        <% } else { %>
+          <p class="muted">Add countries on the map to see this chart.</p>
+          <a class="btn btn-secondary" href="/map">Open map</a>
+        <% } %>
+      </section>
+
+      <div class="chart-grid">
+        <section class="panel chart-panel">
+          <h2>Trips per year</h2>
+          <% if (hasTrips) { %>
+            <div class="chart-box">
+              <canvas id="chart-years" role="img" aria-label="Bar chart of the number of trips in each year"></canvas>
+            </div>
+          <% } else { %>
+            <p class="muted">Log a trip to see this chart.</p>
+            <a class="btn btn-secondary" href="/trips/new">New trip</a>
+          <% } %>
+        </section>
+
+        <section class="panel chart-panel">
+          <h2>Trip ratings</h2>
+          <% if (hasRatings) { %>
+            <div class="chart-box">
+              <canvas id="chart-ratings" role="img" aria-label="Bar chart of how many trips received each star rating"></canvas>
+            </div>
+          <% } else { %>
+            <p class="muted">Rate a trip to see this chart.</p>
+          <% } %>
+        </section>
+      </div>
+
+      <% if (topCountries.length > 0) { %>
+        <section class="panel">
+          <h2>Most visited countries</h2>
+          <ol class="top-list">
+            <% topCountries.forEach((c) => { %>
+              <li><span><%= c.name %></span><strong><%= c.trips %> trip<%= c.trips === 1 ? '' : 's' %></strong></li>
+            <% }) %>
+          </ol>
+        </section>
+      <% } %>
+
+      <%# Data for stats.js. The controller already made this JSON safe for a script tag. %>
+      <script id="chart-data" type="application/json"><%- chartData %></script>
+    </main>
+    <script src="/vendor/chart.js/chart.umd.js"></script>
+    <script type="module" src="/js/stats.js"></script>
+<%- include('partials/foot') %>

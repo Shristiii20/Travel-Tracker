@@ -45,6 +45,7 @@
   border: 0;
   font-size: 1rem;
   cursor: pointer;
+  white-space: nowrap; /* keep "My Countries" on one line */
 }
 .nav-link:hover { color: var(--text-color); }
 .nav-link.is-active { color: var(--primary-color); background: var(--background); }
@@ -64,8 +65,9 @@
   cursor: pointer;
 }
 
-/* Phones: collapse the links behind a menu button */
-@media (max-width: 640px) {
+/* Phones and small tablets: collapse the links behind a menu button.
+   (860px, not 640px: with 6 links + username they no longer fit below that.) */
+@media (max-width: 860px) {
   .nav-toggle { display: block; }
   .nav-links {
     display: none;
