@@ -70,3 +70,6 @@
 
 /* The country currently open in the panel */
 .country.is-selected { stroke: var(--text-color); stroke-width: 1.4; }
+
+/* Link from the map panel to the country detail page */
+.panel-details { display: inline-block; margin: 0.75rem 0 0.25rem; font-weight: 600; }

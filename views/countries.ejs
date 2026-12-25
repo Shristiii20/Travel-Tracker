@@ -81,7 +81,7 @@
               <tbody>
                 <% rows.forEach((r) => { %>
                   <tr data-code="<%= r.code %>" data-name="<%= r.name %>" data-status="<%= r.status %>">
-                    <td data-label="Country"><strong><%= r.name %></strong></td>
+                    <td data-label="Country"><a class="country-link" href="/countries/<%= r.code %>"><strong><%= r.name %></strong></a></td>
                     <td data-label="Continent"><%= r.continent %></td>
                     <td data-label="Status">
                       <label class="sr-only" for="status-<%= r.code %>">Status for <%= r.name %></label>

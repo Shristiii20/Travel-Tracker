@@ -13,6 +13,7 @@ import { showDashboard } from "./controllers/dashboardController.js";
 import { showMap } from "./controllers/mapController.js";
 import { showCountries } from "./controllers/countriesPageController.js";
 import { showStats } from "./controllers/statsController.js";
+import { showCountry } from "./controllers/countryDetailController.js";
 import { loadCurrentUser, requireAuth } from "./middleware/authMiddleware.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -54,6 +55,7 @@ app.get("/", (req, res) => {
 app.get("/dashboard", requireAuth, showDashboard);
 app.get("/map", requireAuth, showMap);
 app.get("/countries", requireAuth, showCountries);
+app.get("/countries/:code", requireAuth, showCountry);
 app.get("/stats", requireAuth, showStats);
 app.use("/trips", tripRoutes);
 app.use("/settings", settingsRoutes);

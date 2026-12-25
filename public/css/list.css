@@ -121,3 +121,7 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Country name in the table links to its detail page */
+.country-link { color: inherit; text-decoration: none; }
+.country-link:hover strong { color: var(--primary-color); text-decoration: underline; }

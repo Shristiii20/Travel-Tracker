@@ -1,0 +1,80 @@
+/* Country detail page. */
+
+.country-hero { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+.country-hero h1 { margin: 0; }
+.country-hero p { margin: 0.4rem 0 0; }
+.country-flag {
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.btn-sm { padding: 0.35rem 0.8rem; font-size: 0.9rem; margin-left: 0.4rem; }
+
+.status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid var(--border-color);
+}
+.status-pill.is-visited { border-color: var(--map-color); }
+.status-pill.is-planning { border-color: #8b5cf6; }
+.status-pill.is-bucket_list { border-color: #f59e0b; }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.detail-grid .panel { margin-top: 0; }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1rem; margin: 0; }
+.facts dt { color: var(--muted-color); font-weight: 600; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+
+.source-note { margin: 1rem 0 0; font-size: 0.8rem; color: var(--muted-color); }
+
+.weather-now { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.weather-icon { font-size: 3rem; line-height: 1; }
+.weather-temp { font-size: 2.2rem; font-weight: 800; color: var(--primary-color); }
+
+.forecast {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+}
+.forecast li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 0.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+.forecast-day { font-size: 0.85rem; color: var(--muted-color); font-weight: 600; }
+.forecast-icon { font-size: 1.5rem; }
+
+.mini-trips { list-style: none; margin: 0; padding: 0; }
+.mini-trips li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.mini-trips li:last-child { border-bottom: 0; }
+.mini-trips .stars { margin-left: auto; color: #f59e0b; }
+
+@media (max-width: 480px) {
+  .country-hero { flex-direction: column; align-items: flex-start; }
+  .forecast { grid-template-columns: repeat(3, 1fr); }
+}

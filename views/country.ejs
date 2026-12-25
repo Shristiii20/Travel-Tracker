@@ -1,0 +1,94 @@
+<%- include('partials/head', { title: country.name, active: 'countries', extraCss: '/css/country.css' }) %>
+    <main class="page">
+      <p><a href="/countries">&larr; My Countries</a></p>
+
+      <header class="country-hero">
+        <%# Flag images come from flagcdn (emoji flags do not render on Windows). %>
+        <img class="country-flag"
+             src="https://flagcdn.com/w160/<%= country.code.toLowerCase() %>.png"
+             srcset="https://flagcdn.com/w320/<%= country.code.toLowerCase() %>.png 2x"
+             width="96" alt="Flag of <%= country.name %>" loading="lazy" />
+        <div>
+          <h1><%= country.name %></h1>
+          <p class="muted">
+            <%= country.continent %><% if (info && info.subregion) { %> &middot; <%= info.subregion %><% } %>
+          </p>
+          <p>
+            <% if (statusLabel) { %>
+              <span class="status-pill is-<%= status %>"><%= statusLabel %></span>
+            <% } else { %>
+              <span class="muted">Not on your list yet.</span>
+            <% } %>
+            <a class="btn btn-secondary btn-sm" href="/map">Change on map</a>
+            <a class="btn btn-sm" href="/trips/new?country=<%= country.code %>">Log a trip</a>
+          </p>
+        </div>
+      </header>
+
+      <div class="detail-grid">
+        <section class="panel">
+          <h2>Country facts</h2>
+          <% if (info) { %>
+            <dl class="facts">
+              <% if (info.officialName) { %><dt>Official name</dt><dd><%= info.officialName %></dd><% } %>
+              <% if (info.capital) { %><dt>Capital</dt><dd><%= info.capital %></dd><% } %>
+              <% if (info.population !== null) { %><dt>Population</dt><dd><%= info.population.toLocaleString('en-US') %></dd><% } %>
+              <% if (info.area !== null) { %><dt>Area</dt><dd><%= info.area.toLocaleString('en-US') %> km&sup2;</dd><% } %>
+              <% if (info.languages.length) { %><dt>Languages</dt><dd><%= info.languages.join(', ') %></dd><% } %>
+              <% if (info.currencies.length) { %><dt>Currency</dt><dd><%= info.currencies.join(', ') %></dd><% } %>
+              <% if (info.timezones.length) { %>
+                <dt>Time zone<%= info.timezones.length > 1 ? 's' : '' %></dt>
+                <dd><%= info.timezones.length > 3 ? info.timezones.slice(0, 3).join(', ') + ' and ' + (info.timezones.length - 3) + ' more' : info.timezones.join(', ') %></dd>
+              <% } %>
+            </dl>
+            <p class="source-note">Data: REST Countries</p>
+          <% } else { %>
+            <p class="muted">Country facts are unavailable right now. Please try again in a little while.</p>
+          <% } %>
+        </section>
+
+        <section class="panel">
+          <h2>Weather<% if (info && info.capital) { %> in <%= info.capital %><% } %></h2>
+          <% if (weather) { %>
+            <div class="weather-now">
+              <span class="weather-icon" aria-hidden="true"><%= weather.current.icon %></span>
+              <div>
+                <div class="weather-temp"><%= weather.current.temp %>&deg;C</div>
+                <div class="muted"><%= weather.current.label %> &middot; feels like <%= weather.current.feelsLike %>&deg;</div>
+                <div class="muted">Humidity <%= weather.current.humidity %>% &middot; Wind <%= weather.current.wind %> km/h</div>
+              </div>
+            </div>
+            <ul class="forecast" aria-label="5-day forecast">
+              <% weather.days.forEach((d) => { %>
+                <li>
+                  <span class="forecast-day"><%= d.day %></span>
+                  <span class="forecast-icon" role="img" aria-label="<%= d.label %>"><%= d.icon %></span>
+                  <span class="forecast-temps"><strong><%= d.max %>&deg;</strong> <span class="muted"><%= d.min %>&deg;</span></span>
+                </li>
+              <% }) %>
+            </ul>
+            <p class="source-note">Data: Open-Meteo</p>
+          <% } else { %>
+            <p class="muted">Weather is unavailable right now.</p>
+          <% } %>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>Your trips here</h2>
+        <% if (trips.length) { %>
+          <ul class="mini-trips">
+            <% trips.forEach((t) => { %>
+              <li>
+                <a href="/trips/<%= t.id %>"><%= t.title %></a>
+                <span class="muted"><%= formatDateRange(t.start_date, t.end_date) %></span>
+                <% if (t.rating) { %><span class="stars" role="img" aria-label="<%= t.rating %> out of 5"><%= '★'.repeat(t.rating) %></span><% } %>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p class="muted">No trips logged for <%= country.name %> yet.</p>
+        <% } %>
+      </section>
+    </main>
+<%- include('partials/foot') %>

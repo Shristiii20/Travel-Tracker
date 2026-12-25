@@ -12,6 +12,7 @@ const currentEl = document.getElementById("panel-current");
 const messageEl = document.getElementById("panel-message");
 const removeBtn = document.getElementById("panel-remove");
 const closeBtn = document.getElementById("panel-close");
+const detailsLink = document.getElementById("panel-details");
 const statusButtons = panel.querySelectorAll(".status-btn");
 
 const LABELS = { visited: "Visited", planning: "Planning", bucket_list: "Bucket list" };
@@ -23,6 +24,7 @@ let busy = false; // true while a request is in flight
 function render() {
   const status = window.TravelMap.getStatus(currentCode);
   nameEl.textContent = window.TravelMap.getName(currentCode);
+  detailsLink.href = `/countries/${currentCode}`;
   currentEl.textContent = status ? `On your list: ${LABELS[status]}` : "Not on your list yet";
 
   statusButtons.forEach((btn) => {
